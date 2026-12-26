@@ -1,88 +1,30 @@
-# כניסת שבת 🕯
+# כניסת שבת ומועדים 🕯
 
-An Android app that shows Shabbat candle-lighting and havdalah times for major Israeli cities, pulled live from the Israeli government's open data API.
+Shabbat and holiday candle lighting and havdalah times for Jerusalem, Tel Aviv, Haifa and Beer Sheva,
+from the Ministry of Religious Services dataset on [data.gov.il](https://data.gov.il).
+A private, unofficial app.
 
-Built with React Native.
+Version 4.0 is a native rewrite (Kotlin, Jetpack Compose) of the published app `com.knisat`,
+with a countdown, reminders, two home screen widgets and a Wear OS app (tile and complication).
+The React Native version is on the `master` branch.
 
----
+## Modules
+- `core`: data, countdown and reminders (plain Kotlin)
+- `ui`: phone screens and widgets
+- `app`: the phone app
+- `wearui`: watch screen and tile
+- `wear`: the watch app
 
-## What it does
+## Build
+JDK 21, Android SDK 36, Gradle 8.14.
 
-Every Friday you need to know two things: when Shabbat starts, and when it ends. This app gives you both — for Jerusalem, Tel Aviv, Haifa, and Beer Sheva — along with the weekly Torah portion and Jewish holiday info.
+    gradle :core:test :app:bundleRelease :wear:bundleRelease -PplayCode=N
 
-- Shows the next 10+ upcoming Shabbatot and holidays
-- Candle-lighting (כניסה) and havdalah (יציאה) times per city
-- Weekly parasha name — tap it to open the Wikipedia article
-- Holidays labeled separately (Rosh Hashana, Yom Kippur, Pesach, Sukkot, Shavuot, etc.)
-- Date picker to jump to any future Shabbat
-- Hebrew and Gregorian dates shown together
-- Data sourced from Israel's Ministry of Religious Services
+`N` is the phone version code (the watch gets `N + 1`) and must be higher than anything in Play Console.
+Release bundles are unsigned. No signing keys are kept in this repository.
 
----
-
-## Screenshots
-
-> Coming soon
-
----
-
-## Stack
-
-- **React Native 0.76** / React 18
-- [`@react-native-community/datetimepicker`](https://github.com/react-native-datetimepicker/datetimepicker) for the date picker
-- [data.gov.il](https://data.gov.il) open government API for Shabbat times
-- Custom Hebrew font: ShmulikCLM
-
----
-
-## Getting started
-
-### Prerequisites
-
-- Node.js 18+
-- React Native environment set up ([guide](https://reactnative.dev/docs/environment-setup))
-- Android Studio + emulator or physical device
-
-### Install & run
-
-```bash
-git clone https://github.com/shaiws/Knisat-Shabat.git
-cd Knisat-Shabat
-npm install
-npx react-native run-android
-```
-
-### Build release APK
-
-```bash
-cd android
-./gradlew assembleRelease
-```
-
-Output: `android/app/build/outputs/apk/release/app-release.apk`
-
----
-
-## Data source
-
-All Shabbat and holiday times are fetched from Israel's official government open data portal:
-
-> [https://data.gov.il](http://old.dat.gov.il/Pages/ShabathTimes.aspx)  
-> © המשרד לשירותי דת
-
----
-
-## Security
-
-| Version | Vulnerabilities |
-|---------|----------------|
-| v1 (RN 0.65) | 36 (6 critical, 18 high) |
-| v2 (RN 0.76) | **0** ✅ |
-
-Upgraded from React Native 0.65 → 0.76.7 and React 17 → 18.3 to eliminate all known dependency vulnerabilities.
-
----
+Screenshot tests: `gradle :ui:recordPaparazziDebug :wearui:recordPaparazziDebug`.
+Apart from the first week, the times in them are made up.
 
 ## License
-
-MIT
+MIT. The Frank Ruhl Libre font is under the SIL Open Font License (`ui/FrankRuhlLibre-OFL.txt`).

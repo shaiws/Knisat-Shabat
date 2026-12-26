@@ -1,0 +1,6 @@
+<resources>
+    <!-- Lets the phone app see that the watch app is installed. -->
+    <string-array name="android_wear_capabilities" translatable="false">
+        <item>shabbat_watch_app</item>
+    </string-array>
+</resources>
