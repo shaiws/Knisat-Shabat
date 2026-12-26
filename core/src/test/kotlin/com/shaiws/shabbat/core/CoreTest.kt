@@ -127,4 +127,17 @@ class RemindersTest {
         assertEquals(null, events.last().title)
         assertEquals(1, Reminders.events(periods, City.TEL_AVIV, ReminderPrefs(), at("2026-12-25T17:00")).size)
     }
+
+    @Test fun exitGreetingFitsTheDay() {
+        fun row(date: String, type: String, entry: String, exit: String) = DayRecord(LocalDate.parse(date), "", "", type,
+            mapOf(City.TEL_AVIV to CityTimes(LocalTime.parse(entry), LocalTime.parse(exit))))
+        fun greeting(vararg rows: DayRecord): String? = Reminders.events(
+            Periods.build(rows.toList(), City.TEL_AVIV), City.TEL_AVIV, ReminderPrefs(atExit = true), Instant.EPOCH,
+        ).last().title
+        val shabbat = row("2027-06-12", "שבת", "19:28", "20:32")
+        assertEquals("שבוע טוב", greeting(shabbat))
+        assertEquals("שבוע טוב", greeting(row("2027-06-11", "חג", "19:27", "20:30"), shabbat))
+        assertEquals("החג יצא", greeting(row("2027-06-09", "חג", "19:26", "20:29")))
+        assertEquals("החג יצא", greeting(shabbat, row("2027-06-13", "חג", "20:30", "20:33")))
+    }
 }

@@ -1,5 +1,6 @@
 package com.shaiws.shabbat.core
 
+import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalTime
 import java.time.ZonedDateTime
@@ -17,6 +18,8 @@ val Period.kind: String
     }
 val Period.entryLabel: String get() = "כניסת $kind"
 val Period.exitLabel: String get() = "צאת $kind"
+/** Said once the period is over: a new week after a Saturday, otherwise just that the holiday has ended. */
+val Period.exitGreeting: String get() = if (end.dayOfWeek == DayOfWeek.SATURDAY) "שבוע טוב" else "החג יצא"
 
 fun Status.label(): String = if (this is Status.Upcoming) period.entryLabel else period.exitLabel
 
@@ -55,7 +58,7 @@ object Reminders {
             }
             out.add(Event(p.start.toInstant(), null, null))
             out.add(
-                if (prefs.atExit) Event(p.end.toInstant(), if (p.kind == "שבת") "שבוע טוב" else "חג שמח", "${p.exitLabel} ב${city.he}")
+                if (prefs.atExit) Event(p.end.toInstant(), p.exitGreeting, "${p.exitLabel} ב${city.he}")
                 else Event(p.end.toInstant(), null, null)
             )
         }
